@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121218" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#4259EF" media="(prefers-color-scheme: light)" />
+    <title>%VITE_APP_TITLE% · 站点状态</title>
+    <meta name="description" content="Jayfar 项目运行状态监控" />
+    <meta name="keywords" content="Jayfar, 状态监控, 站点监测" />
+    <meta name="author" content="Jayfar" />
+    <meta name="robots" content="index, follow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme')
+          var dark = t ? t === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
