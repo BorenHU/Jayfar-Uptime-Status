@@ -108,11 +108,7 @@ html.dark body {
     transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s, transform 0.25s;
   }
 
-  .card-base:hover {
-    box-shadow: var(--shadow-card-hover);
-    transform: translateY(-3px);
-  }
-
+  /* 常驻左侧品牌条（弱） */
   .card-base::before {
     content: '';
     position: absolute;
@@ -121,7 +117,49 @@ html.dark body {
     bottom: 0;
     width: 3px;
     background: linear-gradient(180deg, rgb(var(--color-primary-500)), rgb(var(--jayfar-accent)));
-    opacity: 0.85;
+    opacity: 0.55;
+    z-index: 1;
+    transition: opacity 0.25s;
+  }
+
+  /* 悬停：渐变描边包裹整张卡片 */
+  .card-base::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-primary-500)),
+      rgb(var(--jayfar-accent)),
+      rgb(var(--color-primary-400))
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.25s ease;
+  }
+
+  .card-base:hover {
+    border-color: transparent;
+    box-shadow:
+      0 0 0 1px rgb(var(--color-primary-500) / 0.25),
+      var(--shadow-card-hover);
+    transform: translateY(-3px);
+  }
+
+  .card-base:hover::before {
+    opacity: 0;
+  }
+
+  .card-base:hover::after {
+    opacity: 1;
   }
 
   .inner-card {
