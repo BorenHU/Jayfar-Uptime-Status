@@ -108,20 +108,6 @@ html.dark body {
     transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s, transform 0.25s;
   }
 
-  /* 常驻左侧品牌条（弱） */
-  .card-base::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: linear-gradient(180deg, rgb(var(--color-primary-500)), rgb(var(--jayfar-accent)));
-    opacity: 0.55;
-    z-index: 1;
-    transition: opacity 0.25s;
-  }
-
   /* 悬停：渐变描边包裹整张卡片 */
   .card-base::after {
     content: '';
@@ -152,10 +138,6 @@ html.dark body {
       0 0 0 1px rgb(var(--color-primary-500) / 0.25),
       var(--shadow-card-hover);
     transform: translateY(-3px);
-  }
-
-  .card-base:hover::before {
-    opacity: 0;
   }
 
   .card-base:hover::after {
