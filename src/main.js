@@ -4,21 +4,17 @@ import App from './App.vue'
 import './style.css'
 import messages from './locales'
 
-// 获取浏览器语言或从 localStorage 读取
+// 优先使用用户上次选择；否则默认中文
 const getSavedLocale = () => {
   const saved = localStorage.getItem('locale')
-  if (saved && (saved === 'zh-CN' || saved === 'en-US')) {
-    return saved
-  }
-  // 如果没有保存的语言，使用浏览器语言
-  const browserLang = navigator.language || navigator.userLanguage
-  return browserLang.startsWith('zh') ? 'zh-CN' : 'en-US'
+  if (saved === 'zh-CN' || saved === 'en-US') return saved
+  return 'zh-CN'
 }
 
 const i18n = createI18n({
   legacy: false,
   locale: getSavedLocale(),
-  fallbackLocale: 'en-US',
+  fallbackLocale: 'zh-CN',
   messages
 })
 
