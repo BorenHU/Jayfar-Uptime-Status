@@ -99,7 +99,6 @@ html.dark body {
 @layer components {
   .card-base {
     position: relative;
-    overflow: hidden;
     border-radius: 1rem;
     border: 1px solid rgb(var(--border));
     background: rgb(var(--card));
@@ -112,8 +111,9 @@ html.dark body {
   .card-base::after {
     content: '';
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
+    /* 向外扩 1px，盖住卡片自带 1px 边框，避免露出白边 */
+    inset: -1px;
+    border-radius: calc(1rem + 1px);
     padding: 2px;
     background: linear-gradient(
       135deg,
@@ -134,9 +134,7 @@ html.dark body {
 
   .card-base:hover {
     border-color: transparent;
-    box-shadow:
-      0 0 0 1px rgb(var(--color-primary-500) / 0.25),
-      var(--shadow-card-hover);
+    box-shadow: var(--shadow-card-hover);
     transform: translateY(-3px);
   }
 
